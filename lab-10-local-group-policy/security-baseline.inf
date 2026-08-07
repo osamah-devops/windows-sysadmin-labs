@@ -1,0 +1,29 @@
+; Security baseline template for a standalone Windows host.
+; Applied with: secedit /configure /db secedit.sdb /cfg security-baseline.inf
+; Covers password policy, account lockout, and a couple of security options.
+[Unicode]
+Unicode=yes
+
+[Version]
+signature="$CHICAGO$"
+Revision=1
+
+[System Access]
+; --- Password policy ---
+MinimumPasswordLength = 14
+PasswordComplexity = 1
+PasswordHistorySize = 24
+MaximumPasswordAge = 60
+MinimumPasswordAge = 1
+ClearTextPassword = 0
+
+; --- Account lockout policy ---
+LockoutBadCount = 5
+ResetLockoutCount = 15
+LockoutDuration = 15
+
+[Registry Values]
+; Do not display last signed-in user name on the logon screen.
+MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\DontDisplayLastUserName=4,1
+; Require Ctrl+Alt+Del at logon.
+MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\DisableCAD=4,0
